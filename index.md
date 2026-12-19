@@ -1,4 +1,4 @@
-# An Automated BLAST-to-Phylogeny Pipeline for Comparing Homologous Protein Sequences: A Case Study with Human Hemoglobin Beta
+# A Gene-Agnostic Automated BLAST-to-Phylogeny Pipeline: A Case Study Using Vertebrate Globin Genes
 
 **Jacob Irwin**
 
