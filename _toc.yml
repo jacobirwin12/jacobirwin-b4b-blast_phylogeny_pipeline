@@ -1,0 +1,9 @@
+format: jb-book
+root: index
+chapters:
+  - file: abstract
+  - file: introduction
+  - file: methods
+  - file: results
+  - file: discussion
+  - file: references
