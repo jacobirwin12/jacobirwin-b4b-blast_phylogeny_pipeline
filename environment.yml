@@ -1,0 +1,10 @@
+name: b4b
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - biopython=1.89
+  - muscle=5.3
+  - iqtree=3.1.4
+  - jupyterlab=4.0.4
