@@ -1,5 +1,7 @@
 # References
 
+Ahmad, T., & Al-Senaidy, A. M. (2013). Software tools in bioinformatics: A survey on the importance and issues faced in implementation. Global Engineers & Technologists Review, 3(3), 6–10. https://www.researchgate.net/publication/262186037_Software_tools_in_Bioinformatics_A_survey_on_the_importance_and_Issues_faced_in_implementation
+
 Ahmed, M. H., Ghatge, M. S., & Safo, M. K. (2020). Hemoglobin: Structure, function and allostery. Subcellular Biochemistry, 94, 345-382. https://doi.org/10.1007/978-3-030-41769-7_14
 
 Altschul, S. F., Gish, W., Miller, W., Myers, E. W., & Lipman, D. J. (1990). Basic local alignment search tool. Journal of Molecular Biology, 215(3), 403–410. https://doi.org/10.1016/S0022-2836(05)80360-2
