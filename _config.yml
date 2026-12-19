@@ -1,0 +1,18 @@
+title: "Automated BLAST-to-Phylogeny Pipeline"
+author: "Jacob Irwin"
+
+only_build_toc_files: true   # only build chapters listed in _toc.yml
+
+execute:
+  execute_notebooks: "off"   # figures are generated in the notebook, not at build time
+
+bibtex_bibfiles:
+  - references.bib
+
+repository:
+  url: https://jacobirwin12.github.io/jacobirwin-b4b-blast_phylogeny_pipeline/
+  branch: main
+
+html:
+  use_repository_button: true
+  use_issues_button: true
