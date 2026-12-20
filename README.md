@@ -13,6 +13,7 @@ Author: Jacob Irwin, University of Nebraska Omaha — BIOL 4160 Bioinformatics f
 | Path | Contents |
 |---|---|
 | `notebook/` | Analysis notebook and pipeline script |
+| `python/` | Pipeline script in .py format |
 | `data/` | BLAST XML output, unaligned and aligned FASTA, tree files |
 | `figures/`, `tables/` | Figures and tables used in the report |
 | `*.md`, `_config.yml`, `_toc.yml` | Jupyter Book source for the report |
