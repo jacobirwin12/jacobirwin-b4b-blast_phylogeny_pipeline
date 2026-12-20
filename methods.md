@@ -14,7 +14,7 @@ Once these sequences are collected, they must be aligned before a tree can be bu
 
 | Component | Version | Settings |
 |---|---|---|
-| Python | 3.11 | | Default
+| Python | 3.11 | default settings | 
 | Biopython | 1.89 | `qblast`, `Entrez.efetch`, `SeqIO` |
 | BLAST (remote, NCBI) | searched 12/20/26 | blastn against core_nt, blastp against clustered_nr, 50 hits requested, defaults otherwise |
 | MUSCLE | 5.3 | single alignment, default settings |
