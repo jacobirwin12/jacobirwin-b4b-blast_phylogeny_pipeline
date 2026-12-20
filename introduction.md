@@ -10,20 +10,17 @@ Fundamentally, this project streamlines a workflow that typically requires a res
 
 A core challenge of this project is moving data between tools and formats without user intervention. A common workflow consists of the following:                                                                                                
 &emsp;
-<img width="815" alt="Common_Phylogenetic_Workflow" src="https://github.com/jacobirwin12/jacobirwin-b4b-blast_phylogeny_pipeline/blob/main/figures/Common_Phylogenetic_Workflow.png" />
-
+![Common phylogenetic workflow diagram](figures/Common_Phylogenetic_Workflow.png)
 Figure 1. Diagram depicting a common phylogenetic analysis workflow with specific tools used.
 &emsp;
 
 This process has the user manually export data from one tool to another with room for error. In order to reduce this error and produce consistent results, my automated pipeline handles all of transmission of data and passes information from function to function. However, automation of this workflow presents these challenges:
 
-<img width="815" alt="Challenges_with_Workflow" src="https://github.com/jacobirwin12/jacobirwin-b4b-blast_phylogeny_pipeline/blob/main/tables/Challenges_with_Workflow.png" />
-
+![Table containing challenges associated with common phylogenetic workflow](tables/Challenges_with_Workflow.png)
 Table 1. Challenges facing a common phylogenetic analysis workflow with automated pipeline implementation to address issues.
 &emsp;
 
-<img width="815" alt="Automated_Phylogenetic_Workflow" src="https://github.com/jacobirwin12/jacobirwin-b4b-blast_phylogeny_pipeline/blob/main/figures/Automated_Phylogenetic_Workflow.png" />
-
+![Automated pipeline workflow diagram](figures/Automated_Phylogenetic_Workflow.png)
 Figure 2. Diagram depicting updated, automated phylogenetic analysis workflow with specific tools used. Highlighted boxes indicate that user input is required at this step.
 
 ## Test Case
