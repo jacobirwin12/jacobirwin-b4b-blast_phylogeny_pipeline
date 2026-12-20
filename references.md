@@ -18,6 +18,8 @@ Hoang, D. T., Chernomor, O., von Haeseler, A., Minh, B. Q., & Vinh, L. S. (2018)
 
 Kalyaanamoorthy, S., Minh, B. Q., Wong, T. K. F., von Haeseler, A., & Jermiin, L. S. (2017). ModelFinder: Fast model selection for accurate phylogenetic estimates. Nature Methods, 14, 587–589. https://doi.org/10.1038/nmeth.4285
 
+Perelman, P., Johnson, W. E., Roos, C., Seuánez, H. N., Horvath, J. E., Moreira, M. A. M., Kessing, B., Pontius, J., Roelke, M., Rumpler, Y., Schneider, M. P. C., Silva, A., O’Brien, S. J., & Pecon-Slattery, J. (2011, March 17). A molecular phylogeny of living primates. PLOS Genetics. https://journals.plos.org/plosgenetics/article?id=10.1371%2Fjournal.pgen.1001342 
+
 Pillai, A. S., Chandler, S. A., Liu, Y., Signore, A. V., Cortez-Romero, C. R., Benesch, J. L. P., Laganowsky, A., Storz, J. F., Hochberg, G. K. A., & Thornton, J. W. (2020). Origin of complexity in haemoglobin evolution. Nature, 581(7809), 480-485. https://doi.org/10.1038/s41586-020-2292-y
 
 Shachak, A., Shuval, K., & Fine, S. (2007). Barriers and enablers to the acceptance of bioinformatics tools: A qualitative study. Journal of the Medical Library Association, 95(4), 454-458. https://doi.org/10.3163/1536-5050.95.4.454
