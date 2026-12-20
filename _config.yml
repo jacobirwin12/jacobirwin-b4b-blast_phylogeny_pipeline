@@ -6,9 +6,6 @@ only_build_toc_files: true   # only build chapters listed in _toc.yml
 execute:
   execute_notebooks: "off"   # figures are generated in the notebook, not at build time
 
-bibtex_bibfiles:
-  - references.bib
-
 repository:
   url: https://github.com/jacobirwin12/jacobirwin-b4b-blast_phylogeny_pipeline
   branch: main
