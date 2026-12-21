@@ -412,6 +412,54 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="results">
 <h1>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h1>
+<p>The pipeline completed for both test inputs, human hemoglobin subunit beta mRNA (NM_000518, blastn) and protein (NP_000509, blastp), with and without a taxonomic filter. These four runs occurred on 20 December 2026 within the provided Jupyter Notebook on the University of Nebraska Lincoln’s Holland Computing Center servers. Each run produced a hit file (XML), a FASTA file of 11 sequences (the query plus 10 hits), an alignment (with the console output stored), and a tree (with the console output stored as well as 9 IQ-TREE-produced files). All 15 files are stored within a unique, run-specific folder. The resulting tree is printed to the console and is created from a Newick string stored in the .contree file.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Program</p></th>
+<th class="head"><p>Database</p></th>
+<th class="head"><p>Filter</p></th>
+<th class="head"><p>Hits requested</p></th>
+<th class="head"><p>Hits retained</p></th>
+<th class="head"><p>Discarded by local check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NM_000518</p></td>
+<td><p>blastn</p></td>
+<td><p>core_nt</p></td>
+<td><p>None</p></td>
+<td><p>50</p></td>
+<td><p>10</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>NM_000518</p></td>
+<td><p>blastn</p></td>
+<td><p>core_nt</p></td>
+<td><p>Primates</p></td>
+<td><p>250</p></td>
+<td><p>10</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>NP_000509</p></td>
+<td><p>blastp</p></td>
+<td><p>clustered_nr</p></td>
+<td><p>None</p></td>
+<td><p>50</p></td>
+<td><p>10</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>NP_000509</p></td>
+<td><p>blastp</p></td>
+<td><p>clustered_nr</p></td>
+<td><p>Primates</p></td>
+<td><p>149</p></td>
+<td><p>10</p></td>
+<td><p>7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
     <script type="text/x-thebe-config">
