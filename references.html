@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>References &#8212; Automated BLAST-to-Phylogeny Pipeline</title>
+    <title>References and Summary &#8212; Automated BLAST-to-Phylogeny Pipeline</title>
   
   
   
@@ -152,6 +152,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -214,7 +218,7 @@
 <li class="toctree-l1"><a class="reference internal" href="methods.html">Methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="results.html">Results</a></li>
 <li class="toctree-l1"><a class="reference internal" href="discussion.html">Discussion</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">References</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">References and Summary</a></li>
 </ul>
 
     </div>
@@ -384,7 +388,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -395,11 +401,20 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>References</h1>
+    <h1>References and Summary</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -409,8 +424,18 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="references">
-<h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="references-and-summary">
+<h1>References and Summary<a class="headerlink" href="#references-and-summary" title="Link to this heading">#</a></h1>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Bioinformatics tools are powerful, but researchers often avoid them when they are difficult to learn or require moving data between several programs and file formats (Ahmad &amp; Al-Senaidy, 2013; Shachak et al., 2007). A common example is building a phylogenetic tree from a single query sequence. It requires a research to run a BLAST search, filter the hits by hand, retrieve and reformat the sequences, align them, and then infer a tree. This project addressed that fragmentation by building a Python pipeline that accepts a sequence or NCBI accession and returns a maximum-likelihood tree with one homolog per species, with optional restriction of hits to a chosen taxonomic group.</p>
+<p>The pipeline validates the input, retrieves the record through Entrez, and submits a remote BLAST search through Biopython. It then filters the hits, keeping the first hit per species and checking each hit’s lineage against the chosen taxon. Sequences are aligned with Muscle5 and trees are inferred with IQ-TREE v3, using ultrafast bootstrap support and automatic model selection. I tested it on human hemoglobin subunit beta, with nucleotide (NM_000518) and protein (NP_000509) queries, with and without a Primate filter, and compared the resulting trees with the primate phylogeny of Perelman et al. (2011).</p>
+<p>The pipeline ran from input to tree for both query types. The nucleotide searches returned only primate hits, so the filter did not change the result, and the tree recovered groupings within the Hominidae and Hylobatidae families (with some branch collapse). The protein searches were harder. The unfiltered search returned mostly non-primate mammals and one bacterial record, and a few records with extra residues inflated the alignment from 147 to 437 columns. NCBI’s server-side Primates filter still returned non-primate hits within the protein search, but the local lineage check removed them. Once filtered, however, seven of the ten hits were epsilon-globin paralogs, and the tree grouped by gene more than by species.</p>
+<p>Together, these results show that automating the workflow is feasible and that taxonomic restriction can be added without extra manual steps. They also show that retrieving close homologs is not the same as retrieving orthologs. A taxon filter narrows which species appear but cannot tell paralogs from orthologs, and bit-score ranking alone favors records with extra sequence. Researchers using top BLAST hits for phylogenetics should therefore treat the tree as a gene-family tree unless orthology has been checked.</p>
+<p>This study has limits. It used one gene and one query organism, the benchmark comparison was qualitative, remote BLAST results varied between runs, and usability was not evaluated with users. Future work will add further validation with other gene families, additional filtering parameters, and the development of a standalone GUI. Another important validation that will take place is whether the pipeline actually reduces the time and effort needed by users compared with manual workflows.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <p>Ahmad, T., &amp; Al-Senaidy, A. M. (2013). Software tools in bioinformatics: A survey on the importance and issues faced in implementation. Global Engineers &amp; Technologists Review, 3(3), 6–10. <a class="reference external" href="https://www.researchgate.net/publication/262186037_Software_tools_in_Bioinformatics_A_survey_on_the_importance_and_Issues_faced_in_implementation">https://www.researchgate.net/publication/262186037_Software_tools_in_Bioinformatics_A_survey_on_the_importance_and_Issues_faced_in_implementation</a></p>
 <p>Ahmed, M. H., Ghatge, M. S., &amp; Safo, M. K. (2020). Hemoglobin: Structure, function and allostery. Subcellular Biochemistry, 94, 345-382. <a class="reference external" href="https://doi.org/10.1007/978-3-030-41769-7_14">https://doi.org/10.1007/978-3-030-41769-7_14</a></p>
 <p>Altschul, S. F., Gish, W., Miller, W., Myers, E. W., &amp; Lipman, D. J. (1990). Basic local alignment search tool. Journal of Molecular Biology, 215(3), 403–410. <a class="reference external" href="https://doi.org/10.1016/S0022-2836(05)80360-2">https://doi.org/10.1016/S0022-2836(05)80360-2</a></p>
@@ -424,6 +449,7 @@
 <p>Pillai, A. S., Chandler, S. A., Liu, Y., Signore, A. V., Cortez-Romero, C. R., Benesch, J. L. P., Laganowsky, A., Storz, J. F., Hochberg, G. K. A., &amp; Thornton, J. W. (2020). Origin of complexity in haemoglobin evolution. Nature, 581(7809), 480-485. <a class="reference external" href="https://doi.org/10.1038/s41586-020-2292-y">https://doi.org/10.1038/s41586-020-2292-y</a></p>
 <p>Shachak, A., Shuval, K., &amp; Fine, S. (2007). Barriers and enablers to the acceptance of bioinformatics tools: A qualitative study. Journal of the Medical Library Association, 95(4), 454-458. <a class="reference external" href="https://doi.org/10.3163/1536-5050.95.4.454">https://doi.org/10.3163/1536-5050.95.4.454</a></p>
 <p>Wong, T. K. F., Ly-Trong, N., Ren, H., Demotte, P., Banos, H., Roger, A. J., Susko, E., Bielow, C., De Maio, N., Goldman, N., Hahn, M. W., dos Reis, M., Vinh, L. S., Huttley, G., Lanfear, R., &amp; Minh, B. Q. (2026). IQ-TREE 3: Phylogenomic inference software using complex evolutionary models. Molecular Biology and Evolution, Article msag117. <a class="reference external" href="https://doi.org/10.1093/molbev/msag117">https://doi.org/10.1093/molbev/msag117</a></p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -471,6 +497,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
