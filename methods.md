@@ -20,4 +20,6 @@ Once these sequences are collected, they must be aligned before a tree can be bu
 | MUSCLE | 5.3 | single alignment, default settings |
 | IQ-TREE | 3.1.4 | 1,000 ultrafast bootstrap replicates, automatic model selection |
 
+Table 2. Pipeline software and package versions with run parameters.
+
 To test the pipeline, NM_000518 and NP_000509 were run without filtering and with filtering on primates. Each of these runs occurred on the same cluster on UNL's HCC. The above program versions correspond to the conditions for the HCC runs.
