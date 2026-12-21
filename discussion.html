@@ -153,6 +153,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -385,7 +389,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -401,6 +407,16 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-of-results">Analysis of Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-issues">Limitations and Issues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#future-directions">Future Directions</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -412,6 +428,80 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="discussion">
 <h1>Discussion<a class="headerlink" href="#discussion" title="Link to this heading">#</a></h1>
+<section id="analysis-of-results">
+<h2>Analysis of Results<a class="headerlink" href="#analysis-of-results" title="Link to this heading">#</a></h2>
+<p>Runs using blastn with NM_000518 resulted in the most accurate phylogenetic trees. Filtering based on primates did not ultimately change the output tree due to the top hits consisting of only primates. This is because they retrieved the exact same hit list. The automated pipeline was able to successfully infer the relationships between many of these species but collapsed some of the branches due to weak bootstrap values. The main thing that this tree is still missing is its root. Without a root, the tree forms a trifurcation at the base that is not useful to determine the direction of divergence.</p>
+<p>Runs using blastp with NP_000509 resulted in trees that were largely variable. Without proper filtering, the blastp query pulled mostly non-primate mammals and even a bacterium. The MSA for the unfiltered tree reveals that the top hits turned a 147 amino acid query sequence into a 437-position alignment. The 437-column alignment for the unfiltered protein search is largely due to a few records that contain sequence beyond the globin domain rather than hits that align poorly. All ten retained hits aligned across essentially the full 147-residue query, so query coverage was high, but subject coverage was not. The Pteropus alecto record (363 residues) contained a second, partial copy of the globin with an unrelated segment. Other top hits include short sequences at the beginning that are not penalized by the BLAST algorithm. Since these additional segments are dissimilar from each other, this results in multiple large gaps that add up to 290 positions. This suggests that ranking by bit score alone is not sufficient for selecting sequences for phylogenetic inference.</p>
+<p>This emphasizes the utility of filtering by taxon, since this helps to restrict top hits to more similar species and thus more similar proteins. Once filtered by primates, the query sequence only contains 192 positions. While this does make the tree closer to the target, it still fails to properly group all of the species. This can be attributed to the fact that seven out of the top ten hits (excluding query sequence) are a paralog: hemoglobin subunit epsilon. Since this tree does not consist of orthologs, many of the groupings occur due to the alignment of the subunit epsilon sequence. Even the Mandrillus sequence that the query sequence groups with is a paralog (delta-like).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Program</p></th>
+<th class="head"><p>Database</p></th>
+<th class="head"><p>Filter</p></th>
+<th class="head"><p>Total Hits</p></th>
+<th class="head"><p>Orthologs</p></th>
+<th class="head"><p>Paralogs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NM_000518</p></td>
+<td><p>blastn</p></td>
+<td><p>core_nt</p></td>
+<td><p>None</p></td>
+<td><p>10</p></td>
+<td><p>10</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>NM_000518</p></td>
+<td><p>blastn</p></td>
+<td><p>core_nt</p></td>
+<td><p>Primates</p></td>
+<td><p>10</p></td>
+<td><p>10</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>NP_000509</p></td>
+<td><p>blastp</p></td>
+<td><p>clustered_nr</p></td>
+<td><p>None</p></td>
+<td><p>10</p></td>
+<td><p>7</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>NP_000509</p></td>
+<td><p>blastp</p></td>
+<td><p>clustered_nr</p></td>
+<td><p>Primates</p></td>
+<td><p>10</p></td>
+<td><p>1</p></td>
+<td><p>9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Table 4. Ortholog and paralog comparison between four pipeline runs. Orthologs are considered sequences that include the word “beta” or “beta-like” in the description while the remaining sequences are paralogs.</p>
+<p>This table illustrates why the blastn runs were able to much more successfully retrieve well-supported primate relationships. While the unfiltered blastp run aligned 8 orthologs, the sequences were mostly non-primate. The high presence of paralogs resulted in grouping by the paralogous gene, excluding the query sequence.
+The Primates filter restricted the hits to primates but did not ultimately improve ortholog recovery. Of the ten filtered hits, only one was a beta globin, compared to seven in the unfiltered search (Table 4). Seven were epsilon globins, one was delta-like and one was “globin B2.” These groupings likely reflect gene identity more than species history, and even the Mandrillus sequence that grouped with the query was a delta-like paralog. Near-identical primate beta globins did not appear among the top hits.</p>
+</section>
+<section id="limitations-and-issues">
+<h2>Limitations and Issues<a class="headerlink" href="#limitations-and-issues" title="Link to this heading">#</a></h2>
+<p>The major limitation of this project is that it has only been tested on one gene with 10 species besides the query sequence.</p>
+<p>Throughout the development of this pipeline, I ran into multiple issues with various components. For example, the pipeline would take a variable amount of time to run compared to traditional BLAST queries on the NCBI BLAST website. From there, working with multiple file types required me to become familiar with many packages and now I feel much more comfortable working with these tools.</p>
+<p>One issue that I ran into in the development of the BLAST filter that still needs to be tackled is the presence of non-primate species in the top hits. When the primate taxon filter is selected and passed to the qblast function, it has returned species such as a cow, pig, and panda. These are unexplained instances that should not have made it passed the primates filter. It instead required local filtering within the parse_blast_results() function to ensure that only primates make it through if the primate filter is selected.</p>
+</section>
+<section id="future-directions">
+<h2>Future Directions<a class="headerlink" href="#future-directions" title="Link to this heading">#</a></h2>
+<p>I plan to continue to develop this project and work towards a more robust pipeline. Some of my anticipated future updates address complications that I’ve had throughout this project.</p>
+<ol class="arabic simple">
+<li><p>Testing on other genes</p></li>
+<li><p>Filtering based on subject and query coverage</p></li>
+<li><p>Filtering based on top hit description to extract orthology status</p></li>
+<li><p>Developing a graphic user interface (GUI) module for users to interact with</p></li>
+<li><p>Swapping Phylo.read_ascii() to Phylo.read() to include bootstrap values</p></li>
+<li><p>Option to work on BLAST+ for quicker responses and selective databases</p></li>
+</ol>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -468,6 +558,25 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-of-results">Analysis of Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-issues">Limitations and Issues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#future-directions">Future Directions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
