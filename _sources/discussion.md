@@ -16,7 +16,7 @@ This emphasizes the utility of filtering by taxon, since this helps to restrict 
 
 Table 4. Ortholog and paralog comparison between four pipeline runs. Orthologs are considered sequences that include the word "beta" or "beta-like" in the description while the remaining sequences are paralogs.
 
-This table illustrates why the blastn runs were able to much more successfully retrieve well-supported primate relationships. While the unfiltered blastp run aligned 8 orthologs, the sequences were mostly non-primate. The high presence of paralogs resulted in grouping by the paralogous gene, excluding the query sequence. 
+This table illustrates why the blastn runs were able to much more successfully retrieve well-supported primate relationships. While the unfiltered blastp run aligned seven orthologs, the sequences were mostly non-primate. The high presence of paralogs resulted in grouping by the paralogous gene, excluding the query sequence. 
 The Primates filter restricted the hits to primates but did not ultimately improve ortholog recovery. Of the ten filtered hits, only one was a beta globin, compared to seven in the unfiltered search (Table 4). Seven were epsilon globins, one was delta-like and one was "globin B2." These groupings likely reflect gene identity more than species history, and even the Mandrillus sequence that grouped with the query was a delta-like paralog. Near-identical primate beta globins did not appear among the top hits.
 
 ## Limitations and Issues
@@ -25,7 +25,7 @@ The major limitation of this project is that it has only been tested on one gene
 
 Throughout the development of this pipeline, I ran into multiple issues with various components. For example, the pipeline would take a variable amount of time to run compared to traditional BLAST queries on the NCBI BLAST website. From there, working with multiple file types required me to become familiar with many packages and now I feel much more comfortable working with these tools.
 
-One issue that I ran into in the development of the BLAST filter that still needs to be tackled is the presence of non-primate species in the top hits. When the primate taxon filter is selected and passed to the qblast function, it has returned species such as a cow, pig, and panda. These are unexplained instances that should not have made it passed the primates filter. It instead required local filtering within the parse_blast_results() function to ensure that only primates make it through if the primate filter is selected. 
+One issue that I ran into in the development of the BLAST filter that still needs to be tackled is the presence of non-primate species in the top hits. When the primate taxon filter is selected and passed to the qblast function, it has returned species such as a cow, pig, and panda. These are unexplained instances that should not have made it past the primates filter. It instead required local filtering within the parse_blast_results() function to ensure that only primates make it through if the primate filter is selected. 
 
 ## Future Directions
 I plan to continue to develop this project and work towards a more robust pipeline. Some of my anticipated future updates address complications that I've had throughout this project.
