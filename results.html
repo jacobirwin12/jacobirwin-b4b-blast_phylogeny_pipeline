@@ -153,6 +153,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -385,7 +389,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -401,6 +407,15 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blastn-created-phylogenetic-trees">blastn-created Phylogenetic Trees</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blastp-created-phylogenetic-trees">blastp-created Phylogenetic Trees</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -460,6 +475,27 @@
 </tbody>
 </table>
 </div>
+<p>Table 3. Filtering statistics from four complete pipeline runs.
+ </p>
+<section id="blastn-created-phylogenetic-trees">
+<h2>blastn-created Phylogenetic Trees<a class="headerlink" href="#blastn-created-phylogenetic-trees" title="Link to this heading">#</a></h2>
+<p><img alt="Unfiltered NM_000518 blastn pipeline output" src="_images/Unfiltered-NM_000518.png" />
+Figure 4. Unfiltered NM_000518 blastn pipeline view with resulting phylogenetic tree.</p>
+<p><img alt="Filtered by Primates  NM_000518 blastn pipeline output" src="_images/Primate-Filtered-NM_000518.png" />
+Figure 5. Filtered by Primates NM_000518 blastn pipeline view with resulting phylogenetic tree.</p>
+<p>Both the filtered and unfiltered blastn runs produced the same phylogenetic tree. This is to be expected since all of the top ten hits of the unfiltered tree are already primates. Looking to the trees, neither are rooted and they have multiple polytomies. This is due to low bootstrap values that resulted in the collapse of branches. Both trees have roughly equivalent bootstrap values at each position. Branch collapse occurred in the Pan clade as well as the Pan, Homo clade with the Gorilla branch being well supported (avg 97.5 between trees).</p>
+<p>When compared to the reference primate tree from Perelman et al. (2011), it correctly groups the Hominidae family (Pan, Homo, Gorilla) together with the proper Gorilla relationship to Pan and Homo. However, the pipeline was unable to determine the relationship between the two Pan and one Homo sequences. It correctly grouped the Hylobatidae family (Symphalangus and Hylobates) together. The remaining sequences are from the Cercopithecidae family, and the unrooted tree leaves the relationship between these species ambiguous. This family is much larger and has undergone more speciation than either the Hominidae and Hylobatidae families. These three families are still closely related and it may make it difficult to choose an outgroup.</p>
+</section>
+<section id="blastp-created-phylogenetic-trees">
+<h2>blastp-created Phylogenetic Trees<a class="headerlink" href="#blastp-created-phylogenetic-trees" title="Link to this heading">#</a></h2>
+<p> 
+<img alt="Unfiltered NP_000509 blastp pipeline output" src="_images/Unfiltered-NP_000509.png" />
+Figure 6. Unfiltered NP_000509 blastp pipeline view with resulting phylogenetic tree.</p>
+<p><img alt="Filtered by Primates NP_000509 blastp pipeline output" src="_images/Primate-Filtered-NP_000509.png" />
+Figure 7. Filtered by Primates NP_000509 blastp pipeline view with resulting phylogenetic tree.</p>
+<p>The blastp runs produced phylogenetic trees that were largely different than each other as well as the blastn runs. Without filtering by primates, the blastp phylogenetic tree contains nine other mammals and one bacterium. Homo sapiens are grouped with Mandrillus, the only other primate in the tree. The remaining species are outside of the scope of the primate reference tree.</p>
+<p>The primate-filtered blastp run was unable to recover any of the complete groups established within the reference primate tree from Perelman et al. (2011). In this tree, Homo groups with Mandrillus, a relationship that was seen in the unfiltered tree. Pongo, Pan, and Papio form an unresolved group, which is joined by Saguinus. Otolemur and Eulemur group together, followed by Propithecus. Lemur does not group with these three. Based on the reference tree, Homo should have grouped with Pan and Pongo and Mandrillus should have grouped closer to Papio. Overall, this tree maintains some of the well-supported relationships from the reference tree, but it does not correctly group some of the species.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -516,6 +552,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blastn-created-phylogenetic-trees">blastn-created Phylogenetic Trees</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blastp-created-phylogenetic-trees">blastp-created Phylogenetic Trees</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
