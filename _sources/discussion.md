@@ -30,8 +30,9 @@ One issue that I ran into in the development of the BLAST filter that still need
 ## Future Directions
 I plan to continue to develop this project and work towards a more robust pipeline. Some of my anticipated future updates address complications that I've had throughout this project.
 1. Testing on other genes
-2. Filtering based on subject and query coverage
-3. Filtering based on top hit description to extract orthology status
-4. Developing a graphic user interface (GUI) module for users to interact with
-5. Swapping Phylo.read_ascii() to Phylo.read() to include bootstrap values
-6. Option to work on BLAST+ for quicker responses and selective databases
+2. Quantitative benchmark analysis
+3. Filtering based on subject and query coverage
+4. Filtering based on top hit description to extract orthology status
+5. Developing a graphic user interface (GUI) module for users to interact with
+6. Swapping Phylo.read_ascii() to Phylo.read() to include bootstrap values
+7. Option to work on BLAST+ for quicker responses and selective databases
