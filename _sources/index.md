@@ -17,4 +17,5 @@ Source code and data: [GitHub repository](https://github.com/jacobirwin12/jacobi
 - [Materials and Methods](methods.md)
 - [Results](results.md)
 - [Discussion and Conclusions](discussion.md)
+- [Summary](summary.md)
 - [References](references.md)
